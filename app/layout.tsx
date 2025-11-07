@@ -8,8 +8,8 @@ const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "App",
-  description: "Created with v0",
-  generator: "v0.app",
+  description: "Created with team Innov8.",
+  generator: "Next.js",
 };
 
 export default function RootLayout({
