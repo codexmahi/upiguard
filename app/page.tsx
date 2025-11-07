@@ -1,16 +1,18 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { AlertCircle, TrendingUp, Activity } from "lucide-react"
-import TransactionAnalyzer from "@/components/transaction-analyzer"
-import FraudStats from "@/components/fraud-stats"
-import TransactionTable from "@/components/transaction-table"
-import AnalyticsCharts from "@/components/analytics-charts"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { AlertCircle, TrendingUp, Activity } from "lucide-react";
+import TransactionAnalyzer from "@/components/transaction-analyzer";
+import FraudStats from "@/components/fraud-stats";
+import TransactionTable from "@/components/transaction-table";
+import AnalyticsCharts from "@/components/analytics-charts";
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<"analyze" | "dashboard">("analyze")
-  const [transactions, setTransactions] = useState<any[]>([])
+  const [activeTab, setActiveTab] = useState<"analyze" | "dashboard">(
+    "analyze"
+  );
+  const [transactions, setTransactions] = useState<any[]>([]);
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
@@ -23,8 +25,10 @@ export default function Home() {
                 <AlertCircle className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-white">UPI Fraud Detector</h1>
-                <p className="text-sm text-slate-400">Real-time transaction analysis</p>
+                <h1 className="text-2xl font-bold text-white">UPIGuard</h1>
+                <p className="text-sm text-slate-400">
+                  Real-time transaction analysis
+                </p>
               </div>
             </div>
             <div className="flex gap-2">
@@ -53,7 +57,11 @@ export default function Home() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {activeTab === "analyze" ? (
           <div className="grid gap-6">
-            <TransactionAnalyzer onTransactionAnalyzed={(tx) => setTransactions([tx, ...transactions])} />
+            <TransactionAnalyzer
+              onTransactionAnalyzed={(tx) =>
+                setTransactions([tx, ...transactions])
+              }
+            />
           </div>
         ) : (
           <div className="grid gap-6">
@@ -64,5 +72,5 @@ export default function Home() {
         )}
       </div>
     </main>
-  )
+  );
 }
